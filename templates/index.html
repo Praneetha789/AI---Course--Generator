@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>LearnGen — AI Course Generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <h1>LearnGen</h1>
+    <form method="post" class="topic-form">
+      <input name="topic" placeholder="Enter a topic (e.g., Machine Learning)" required>
+      <button type="submit">Generate Course</button>
+    </form>
+
+    {% if generated %}
+      <section class="result">
+        <h2>Generated for: {{ generated.topic }}</h2>
+        <p>{{ generated.message }}</p>
+      </section>
+    {% endif %}
+  </main>
+</body>
+</html>
