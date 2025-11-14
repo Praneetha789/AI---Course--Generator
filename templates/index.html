@@ -1,25 +1,51 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>LearnGen — AI Course Generator</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<meta charset="utf-8" />
+<title>AI Course Generator</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <main class="container">
-    <h1>LearnGen</h1>
-    <form method="post" class="topic-form">
-      <input name="topic" placeholder="Enter a topic (e.g., Machine Learning)" required>
-      <button type="submit">Generate Course</button>
+
+<!-- neon particles are in CSS + JS -->
+<div class="particles"></div>
+
+<div class="center-wrap">
+  <div class="glass-card hero">
+    <h1 class="neon-title">AI Course Generator</h1>
+    <p class="muted">Enter a topic (Python, Web Dev, DSA, ML...) — generate a full course outline.</p>
+
+    <form action="/generate" method="post" id="genForm">
+      <input list="topics" name="topic" id="topicInput" placeholder="Type topic — e.g. Python" autocomplete="off" required>
+      <datalist id="topics">
+        <option value="Python">
+        <option value="Web Development">
+        <option value="AI">
+        <option value="Machine Learning">
+        <option value="DSA">
+        <option value="Data Science">
+        <option value="Cybersecurity">
+      </datalist>
+
+      <div class="controls">
+        <label>Difficulty</label>
+        <select name="difficulty" id="difficulty">
+          <option>Beginner</option>
+          <option>Intermediate</option>
+          <option>Advanced</option>
+        </select>
+      </div>
+
+      <button class="neon-btn" type="submit">Generate Course</button>
     </form>
 
-    {% if generated %}
-      <section class="result">
-        <h2>Generated for: {{ generated.topic }}</h2>
-        <p>{{ generated.message }}</p>
-      </section>
+    {% if error %}
+      <div class="error">{{ error }}</div>
     {% endif %}
-  </main>
+  </div>
+</div>
+
+<script src="/static/script.js"></script>
 </body>
 </html>

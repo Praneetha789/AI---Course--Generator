@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>{{ topic }} — Course</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="particles"></div>
+
+<!-- sidebar -->
+<div id="sidebar" class="sidebar">
+  <div class="sidebar-inner">
+    <h3>Dashboard</h3>
+    <p><b>Topic:</b> {{ topic }}</p>
+    <p><b>Difficulty:</b> {{ difficulty }}</p>
+    <p><b>Modules:</b> {{ course|length }}</p>
+    <hr />
+    <button class="ghost" onclick="openFeedback()">Feedback</button>
+  </div>
+</div>
+<button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+<div class="page-wrap">
+  <header class="page-header">
+    <h1 class="neon-title small">{{ topic }} Course</h1>
+    <p class="muted">Click any module to open details (Article / Video / Quiz)</p>
+  </header>
+
+  <main class="module-grid">
+    {% for module in course %}
+    <div class="module-card">
+      <div class="flip">
+        <div class="front">
+          <div class="mod-head">{{ module }}</div>
+          <div class="mod-sub">Lessons: {{ course[module].lessons|length }}</div>
+        </div>
+        <div class="back">
+          <a class="open-btn" href="/details/{{ topic|urlencode }}/{{ module }}">{{ "Open Module" }}</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </main>
+</div>
+
+<!-- feedback popup -->
+<div id="feedback" class="popup">
+  <div class="popup-inner">
+    <h3>Feedback</h3>
+    <textarea id="fbText" placeholder="Tell me what's missing..."></textarea>
+    <button class="neon-btn" onclick="submitFeedback()">Submit</button>
+    <button class="ghost" onclick="closeFeedback()">Close</button>
+  </div>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>

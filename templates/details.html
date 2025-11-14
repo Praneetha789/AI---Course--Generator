@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>{{ module }}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="particles"></div>
+
+<div class="page-wrap details-page">
+  <a class="back-link" href="/course/{{ topic|urlencode }}">← Back to modules</a>
+
+  <div class="details-card glass-card">
+    <h1 class="neon-title small">{{ module }}</h1>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="article">Article</button>
+      <button class="tab" data-tab="video">Video</button>
+      <button class="tab" data-tab="quiz">Quiz</button>
+      <div class="difficulty-control">
+        <label>Difficulty</label>
+        <select id="difficultyControl">
+          <option>Beginner</option>
+          <option>Intermediate</option>
+          <option>Advanced</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="tab-content active" id="article">
+      {{ content.article|safe }}
+      <h4>Lesson breakdown</h4>
+      <ul>
+        {% for l in content.lessons %}
+        <li>{{ l }}</li>
+        {% endfor %}
+      </ul>
+      <div class="progress-wrap">
+        <label>Progress</label>
+        <div class="progress">
+          <div class="bar" id="progressBar" style="width:0%"></div>
+        </div>
+        <button class="ghost" onclick="incProgress()">Mark +10%</button>
+      </div>
+    </div>
+
+    <div class="tab-content" id="video">
+      <div class="video-wrap">
+        <iframe width="900" height="506" src="{{ content.video }}" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="tab-content" id="quiz">
+      <ol>
+        {% for q in content.quiz %}
+        <li>
+          <b>{{ q.q }}</b>
+          <div class="answer"><i>{{ q.a }}</i></div>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+</div>
+
+<script src="/static/script.js"></script>
+<script>
+  // set initial difficulty from default
+  document.getElementById('difficultyControl').value = 'Beginner';
+
+  // tabs
+  document.querySelectorAll('.tab').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Progress stored in localStorage per module
+  const key = 'progress_{{ topic|replace(" ", "_") }}_{{ module|replace(" ", "_") }}';
+  function loadProgress(){
+    const v = parseInt(localStorage.getItem(key) || '0');
+    document.getElementById('progressBar').style.width = v + '%';
+  }
+  function incProgress(){
+    let v = parseInt(localStorage.getItem(key) || '0');
+    v = Math.min(100, v + 10);
+    localStorage.setItem(key, v);
+    loadProgress();
+  }
+  loadProgress();
+</script>
+</body>
+</html>
